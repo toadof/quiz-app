@@ -1,0 +1,28 @@
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	<h2>Promise</h2>
+	<button onclick="runAsync()">Run Promise</button>
+	<p id="output"></p>\
+
+	<script>
+		const delayTask=()=>{
+			return new Promise((resolve)=>{
+				let success=true;
+				setTimeout(function(){
+					
+						resolve("task is completed");
+				},2000)
+			});
+		}
+			async function runAsync(){
+				let result=await delayTask();
+				document.getElementById('output').innerText=result;
+					}
+	</script>
+</body>
+</html>
